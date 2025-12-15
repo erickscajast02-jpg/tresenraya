@@ -1,0 +1,85 @@
+body {
+  font-family: Arial, sans-serif;
+  text-align: center;
+}
+:root{
+  --bg:#0f1724;
+  --panel:#0b1220;
+  --accent:#06b6d4;
+  --muted:#94a3b8;
+  --cell-bg:#0f1724;
+  --card:#0b1220;
+}
+
+body {
+  font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  background: linear-gradient(180deg,#071026 0%, #081125 60%);
+  color: #e6eef8;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  margin: 24px;
+}
+
+.site-header h1{
+  margin: 0;
+  font-size: 2rem;
+  letter-spacing: 0.5px;
+}
+.subtitle{ color: var(--muted); margin-top:6px; margin-bottom:18px }
+
+.controls{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:16px;
+  flex-wrap:wrap;
+  margin-bottom:18px;
+}
+.players{ display:flex; gap:12px; align-items:center }
+.player-input{ display:flex; flex-direction:column; font-size:0.9rem; color:var(--muted) }
+.player-input input{ margin-top:6px; padding:8px 10px; border-radius:8px; border:1px solid rgba(255,255,255,0.06); background:#071325; color:inherit }
+
+.control-buttons{ display:flex; gap:8px }
+.btn{ padding:8px 14px; border-radius:10px; border: none; cursor:pointer; font-weight:600; background:transparent; color:var(--accent); box-shadow: inset 0 0 0 1px rgba(6,182,212,0.12) }
+.btn.primary{ background:linear-gradient(90deg,var(--accent),#7c3aed); color:#031026; box-shadow:none }
+
+.board{
+  display:grid;
+  grid-template-columns: repeat(3, minmax(80px,120px));
+  gap:12px;
+  justify-content:center;
+  margin: 0 auto 12px auto;
+}
+
+.cell{
+  width:120px;
+  height:120px;
+  background:linear-gradient(180deg,#071428,#0c2130);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:2.2rem;
+  cursor:pointer;
+  border-radius:12px;
+  color:#e6f7ff;
+  box-shadow: 0 6px 18px rgba(2,6,23,0.6), inset 0 -6px 18px rgba(255,255,255,0.02);
+  transition: transform .12s ease, background .12s;
+}
+.cell:hover{ transform: translateY(-4px) }
+
+/* Colores para X y O */
+.cell.x{ color: #60a5fa; /* azul claro */ }
+.cell.o{ color: #38bdf8; /* azul más brillante */ }
+
+.status{
+  color:var(--accent);
+  font-weight:600;
+  margin-top:6px;
+}
+
+@media(max-width:520px){
+  .board{ grid-template-columns: repeat(3, 80px); gap:8px }
+  .cell{ width:80px; height:80px; font-size:1.4rem }
+  .player-input input{ width:120px }
+}
+

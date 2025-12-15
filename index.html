@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>3 en Raya</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <h1>3 en Raya</h1>
+    <p class="subtitle">Rápido, simple y divertido — juega con un amigo</p>
+  </header>
+
+  <section class="controls">
+    <div class="players">
+      <label class="player-input">Jugador <strong>X</strong>
+        <input id="playerX" type="text" placeholder="Nombre jugador X">
+      </label>
+      <label class="player-input">Jugador <strong>O</strong>
+        <input id="playerO" type="text" placeholder="Nombre jugador O">
+      </label>
+    </div>
+    <div class="control-buttons">
+      <button id="start" class="btn primary">Iniciar juego</button>
+      <button id="reset" class="btn">Reiniciar</button>
+    </div>
+  </section>
+
+  <main>
+    <div id="board" class="board">
+      <div class="cell" data-index="0"></div><div class="cell" data-index="1"></div><div class="cell" data-index="2"></div>
+      <div class="cell" data-index="3"></div><div class="cell" data-index="4"></div><div class="cell" data-index="5"></div>
+      <div class="cell" data-index="6"></div><div class="cell" data-index="7"></div><div class="cell" data-index="8"></div>
+    </div>
+    <p id="status" class="status">Turno: X</p>
+  </main>
+
+  <!-- Loader: transpila `index.ts` en el navegador usando TypeScript desde CDN.
+       Si falla, carga `index.js` como fallback. Esto permite trabajar solo con
+       los tres archivos (`index.html`, `index.ts`, `style.css`) sin pasos de compilación.
+  -->
+  <script>
+  (async function(){
+    try {
+      // Cargar el compilador TypeScript si no está presente
+      if (!window.ts) {
+        await new Promise(function(resolve, reject){
+          var s = document.createElement('script');
+          s.src = 'https://unpkg.com/typescript@latest/lib/typescriptServices.js';
+          s.onload = resolve; s.onerror = reject; document.head.appendChild(s);
+        });
+      }
+
+      // Obtener el código TypeScript
+      var resp = await fetch('index.ts');
+      if (!resp.ok) throw new Error('No se pudo leer index.ts: ' + resp.status);
+      var tsText = await resp.text();
+
+      // Transpilar TS -> JS (sin módulos)
+      var result = ts.transpileModule(tsText, {
+        compilerOptions: { target: ts.ScriptTarget.ES2017, module: ts.ModuleKind.None }
+      });
+
+      // Crear un blob y ejecutar el JS resultante
+      var blob = new Blob([result.outputText], { type: 'application/javascript' });
+      var url = URL.createObjectURL(blob);
+      var s2 = document.createElement('script'); s2.src = url; document.body.appendChild(s2);
+    } catch (err) {
+      console.error('Error compilando index.ts en el navegador:', err);
+      // Fallback: intentar cargar index.js existente
+      var s = document.createElement('script'); s.src = 'index.js'; document.body.appendChild(s);
+      var note = document.createElement('div'); note.style.color = '#f88'; note.style.textAlign = 'center'; note.style.marginTop = '8px';
+      note.textContent = '';
+      document.body.appendChild(note);
+    }
+  })();
+  </script>
+</body>
+</html>
